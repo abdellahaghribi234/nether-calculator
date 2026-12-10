@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101310">
+
+    <title>Nether Calculator | Minecraft Portal Tool</title>
+
+    <link rel="stylesheet" href="nether calculator.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">⛏ NETHER CALCULATOR</a>
+
+    <nav>
+        <a href="#calculator">Calculator</a>
+        <a href="#planner">Portal Planner</a>
+        <a href="#tutorial">Tutorial</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-btn">☀️</button>
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <p class="tag">MINECRAFT TRAVEL TOOL</p>
+
+        <h1>TRAVEL FASTER<br>THROUGH THE NETHER</h1>
+
+        <p>Calculate coordinates. Connect portals. Explore farther.</p>
+
+        <a href="#calculator" class="main-btn">START CALCULATING ↓</a>
+
+        <div class="hero-stats">
+            <div><strong>8:1</strong><span>TRAVEL RATIO</span></div>
+            <div><strong>2</strong><span>DIMENSIONS</span></div>
+            <div><strong>FREE</strong><span>TO USE</span></div>
+        </div>
+    </section>
+
+
+    <!-- CALCULATOR -->
+
+    <section id="calculator" class="section">
+
+        <h2>COORDINATE CALCULATOR</h2>
+
+        <p class="subtitle">
+            Find the corresponding location in another dimension.
+        </p>
+
+        <div class="calculator">
+
+            <div class="tabs">
+                <button class="tab active" id="toNether">
+                    Overworld → Nether
+                </button>
+
+                <button class="tab" id="toOverworld">
+                    Nether → Overworld
+                </button>
+            </div>
+
+            <div class="inputs">
+
+                <label for="x">X Coordinate</label>
+                <input type="number" id="x" placeholder="Enter X" step="any">
+
+                <label for="y">Y Coordinate (optional)</label>
+                <input type="number" id="y" placeholder="Enter height" step="any">
+
+                <label for="z">Z Coordinate</label>
+                <input type="number" id="z" placeholder="Enter Z" step="any">
+
+                <div class="button-row">
+                    <button id="calculate" class="main-btn">CALCULATE</button>
+                    <button id="swap" class="copy-btn">SWAP ↔</button>
+                </div>
+
+                <button id="example" class="example-btn">
+                    LOAD EXAMPLE COORDINATES
+                </button>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div class="results">
+
+                <h3>DESTINATION COORDINATES</h3>
+
+                <div class="result-grid">
+
+                    <div class="result-box">
+                        <span>X</span>
+                        <strong id="resultX">---</strong>
+                        <button class="small-copy" data-copy="x">COPY X</button>
+                    </div>
+
+                    <div class="result-box">
+                        <span>Z</span>
+                        <strong id="resultZ">---</strong>
+                        <button class="small-copy" data-copy="z">COPY Z</button>
+                    </div>
+
+                    <div class="result-box">
+                        <span>Y (UNCHANGED)</span>
+                        <strong id="resultY">---</strong>
+                        <small>Height is not converted</small>
+                    </div>
+
+                    <div class="result-box">
+                        <span>NEAREST BLOCK</span>
+                        <strong id="roundedX">---</strong>
+                        <small id="roundedZ">Z: ---</small>
+                    </div>
+
+                </div>
+
+
+                <!-- COPY COORDINATES -->
+
+                <button id="copy" class="copy-btn full">
+                    📋 COPY ALL COORDINATES
+                </button>
+
+
+                <!-- NEW TELEPORT COMMAND BUTTON -->
+
+                <button id="copyCommand" class="command-btn full">
+                    ⚡ COPY TELEPORT COMMAND
+                </button>
+
+                <p class="command-hint">
+                    Automatically generates a Minecraft /tp command.
+                </p>
+
+
+                <p id="message" aria-live="polite"></p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info">
+            <strong>THE 8:1 RULE:</strong>
+
+            Overworld → Nether: divide X and Z by 8.
+
+            Nether → Overworld: multiply X and Z by 8.
+
+            Y (height) stays unchanged mathematically.
+        </div>
+
+
+        <!-- HISTORY -->
+
+        <div class="history">
+
+            <div class="section-heading">
+                <h3>CALCULATION HISTORY</h3>
+                <button id="clearHistory" class="small-copy">CLEAR</button>
+            </div>
+
+            <ul id="historyList">
+                <li>No calculations yet.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- PORTAL PLANNER -->
+
+    <section id="planner" class="section alternate">
+
+        <h2>PORTAL PLANNER</h2>
+
+        <p class="subtitle">
+            Understand where to build your matching portal.
+        </p>
+
+        <div class="planner-card">
+
+            <h3>YOUR PORTAL DESTINATION</h3>
+
+            <div class="portal-dimensions">
+
+                <div>
+                    <span>OVERWORLD</span>
+                    <strong>8:1</strong>
+                    <small>Eight blocks of travel</small>
+                </div>
+
+                <div class="portal-arrow">→</div>
+
+                <div>
+                    <span>NETHER</span>
+                    <strong>1:1</strong>
+                    <small>One block of travel</small>
+                </div>
+
+            </div>
+
+            <p>
+                Enter your coordinates in the calculator above.
+                Your destination coordinates show the target location
+                for your matching portal.
+            </p>
+
+            <div class="info">
+                <strong>PORTAL TIP:</strong>
+
+                Build as close as safely possible to the calculated
+                horizontal coordinates. Minecraft can link to an
+                existing portal nearby.
+            </div>
+
+        </div>
+
+
+        <!-- CHECKLIST -->
+
+        <div class="checklist">
+
+            <h3>PORTAL CONNECTION CHECKLIST</h3>
+
+            <p class="subtitle">
+                Tick each step as you complete it.
+            </p>
+
+            <label class="check-item">
+                <input type="checkbox" class="portal-check">
+                <span>Find my original portal coordinates.</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox" class="portal-check">
+                <span>Calculate the destination X and Z.</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox" class="portal-check">
+                <span>Travel to the other dimension.</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox" class="portal-check">
+                <span>Find a safe location near the target coordinates.</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox" class="portal-check">
+                <span>Build and activate the matching portal.</span>
+            </label>
+
+            <label class="check-item">
+                <input type="checkbox" class="portal-check">
+                <span>Test the connection in both directions.</span>
+            </label>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <p id="progressText">0 of 6 steps completed.</p>
+
+            <button id="resetChecklist" class="copy-btn">
+                RESET CHECKLIST
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISTANCE CALCULATOR -->
+
+    <section class="section">
+
+        <h2>NETHER TRAVEL DISTANCE</h2>
+
+        <p class="subtitle">
+            See how much Overworld distance you can cover.
+        </p>
+
+        <div class="distance-card">
+
+            <label for="netherDistance">
+                Distance traveled in Nether (blocks)
+            </label>
+
+            <input type="number" id="netherDistance" placeholder="Example: 500" min="0">
+
+            <button id="calculateDistance" class="main-btn full">
+                CALCULATE DISTANCE
+            </button>
+
+            <div class="distance-result">
+                <span>OVERWORLD EQUIVALENT</span>
+                <strong id="distanceResult">---</strong>
+                <p>blocks of horizontal distance</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TUTORIAL -->
+
+    <section id="tutorial" class="section alternate">
+
+        <h2>BEGINNER ACADEMY</h2>
+
+        <p class="subtitle">
+            Everything you need to understand Nether portals.
+        </p>
+
+        <div class="tutorial-grid">
+
+            <article class="step">
+                <span>01</span>
+                <h3>Find your coordinates</h3>
+                <p>
+                    Java: Press F3 to open the debug screen.
+                    Bedrock: Enable Show Coordinates in world settings.
+                    Find X, Y and Z.
+                </p>
+            </article>
+
+            <article class="step">
+                <span>02</span>
+                <h3>Choose a direction</h3>
+                <p>
+                    Select Overworld → Nether or Nether → Overworld.
+                    The calculator automatically chooses the correct operation.
+                </p>
+            </article>
+
+            <article class="step">
+                <span>03</span>
+                <h3>Enter your coordinates</h3>
+                <p>
+                    Enter X and Z. You can also enter Y to keep track
+                    of your height. Negative coordinates are supported.
+                </p>
+            </article>
+
+            <article class="step">
+                <span>04</span>
+                <h3>Calculate your destination</h3>
+                <p>
+                    Divide by 8 when going to the Nether.
+                    Multiply by 8 when going to the Overworld.
+                </p>
+            </article>
+
+            <article class="step">
+                <span>05</span>
+                <h3>Find a safe location</h3>
+                <p>
+                    Travel to the target X and Z coordinates.
+                    Check the terrain and choose a suitable Y height.
+                </p>
+            </article>
+
+            <article class="step">
+                <span>06</span>
+                <h3>Build your portal</h3>
+                <p>
+                    Build and activate your portal near the target
+                    coordinates. Test it and check where you arrive.
+                </p>
+            </article>
+
+        </div>
+
+
+        <!-- FORMULA -->
+
+        <div class="formula">
+
+            <h3>THE MATHEMATICS</h3>
+
+            <p>Overworld → Nether</p>
+            <strong>X ÷ 8 | Z ÷ 8</strong>
+
+            <p>Nether → Overworld</p>
+            <strong>X × 8 | Z × 8</strong>
+
+            <p>Y coordinate</p>
+            <strong>Y stays unchanged</strong>
+
+        </div>
+
+
+        <!-- COMMON MISTAKES -->
+
+        <div class="mistakes">
+
+            <h3>COMMON BEGINNER MISTAKES</h3>
+
+            <details>
+                <summary>Converting the Y coordinate</summary>
+                <p>
+                    The 8:1 conversion only applies to X and Z.
+                    Do not multiply or divide Y.
+                </p>
+            </details>
+
+            <details>
+                <summary>Forgetting negative signs</summary>
+                <p>
+                    Negative coordinates are important.
+                    For example, -800 divided by 8 is -100.
+                </p>
+            </details>
+
+            <details>
+                <summary>Building the portal far from the target</summary>
+                <p>
+                    A large horizontal difference can cause a portal
+                    to connect somewhere unexpected.
+                </p>
+            </details>
+
+            <details>
+                <summary>Ignoring existing portals</summary>
+                <p>
+                    Minecraft searches for existing portals nearby.
+                    An existing portal can be selected instead.
+                </p>
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+
+    <section id="faq" class="section">
+
+        <h2>FREQUENTLY ASKED QUESTIONS</h2>
+
+        <details>
+            <summary>Why is the Nether 8 times smaller?</summary>
+            <p>
+                One horizontal block traveled in the Nether
+                corresponds to eight blocks in the Overworld.
+            </p>
+        </details>
+
+        <details>
+            <summary>Do negative coordinates work?</summary>
+            <p>Yes. Positive, negative and decimal coordinates are supported.</p>
+        </details>
+
+        <details>
+            <summary>Does Y change?</summary>
+            <p>No. Y is height and does not use the 8:1 conversion.</p>
+        </details>
+
+        <details>
+            <summary>Why did my portal connect somewhere else?</summary>
+            <p>
+                Portal search, existing portals, height and terrain
+                can affect the connection.
+            </p>
+        </details>
+
+        <details>
+            <summary>Does this work on Java and Bedrock?</summary>
+            <p>
+                The basic horizontal 8:1 coordinate conversion works
+                in both editions. Portal linking details can differ
+                between editions and versions.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I use the website offline?</summary>
+            <p>
+                Yes. The calculator works offline once the page and
+                its files are loaded. External fonts need internet access.
+            </p>
+        </details>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>⛏ NETHER CALCULATOR</h3>
+
+    <p>Explore smarter. Travel farther.</p>
+
+    <p>Made for Minecraft players.</p>
+
+    <p class="copyright">
+        Not affiliated with Mojang or Microsoft.
+    </p>
+
+    <a href="#">BACK TO TOP ↑</a>
+
+</footer>
+
+
+<script src="nether calculator.js"></script>
+
+</body>
+</html>
