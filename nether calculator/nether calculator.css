@@ -1,0 +1,790 @@
+
+:root {
+    --bg: #101310;
+    --surface: #1a211b;
+    --surface2: #202a20;
+    --border: #344332;
+    --text: #eeeeee;
+    --muted: #aaaaaa;
+    --green: #83d65c;
+    --green-dark: #65b83f;
+    --accent: #d5ad43;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    transition: background .3s, color .3s;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LIGHT THEME */
+
+body.light {
+    --bg: #edf2e9;
+    --surface: #ffffff;
+    --surface2: #e2ebdd;
+    --border: #c5d5bd;
+    --text: #202920;
+    --muted: #5d6b5b;
+    --green: #347e27;
+    --green-dark: #65b83f;
+    --accent: #a47a19;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    color: var(--green);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    padding: 9px 12px;
+    border-radius: 7px;
+    color: var(--text);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 510px;
+    padding: 90px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(#101310e8, #101310f5),
+        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80')
+        center/cover;
+}
+
+.tag {
+    color: var(--green);
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(18px, 4vw, 36px);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.hero > p:not(.tag) {
+    color: #ccc;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 55px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hero-stats strong {
+    color: var(--green);
+    font-size: 25px;
+}
+
+.hero-stats span {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* BUTTONS */
+
+.main-btn {
+    display: inline-block;
+    background: var(--green-dark);
+    color: #101310;
+    border: none;
+    font-weight: bold;
+    padding: 15px 22px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.main-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.copy-btn {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green-dark);
+    padding: 12px 18px;
+    transition: .2s;
+}
+
+.copy-btn:hover {
+    background: var(--surface2);
+}
+
+.example-btn {
+    border: 1px dashed var(--green);
+    background: transparent;
+    color: var(--green);
+    padding: 12px;
+}
+
+.full {
+    width: 100%;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+}
+
+.button-row > * {
+    flex: 1;
+}
+
+/* SECTIONS */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 75px 7%;
+}
+
+.alternate {
+    max-width: none;
+    background: var(--surface);
+}
+
+.section h2 {
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(14px, 2vw, 19px);
+    line-height: 1.9;
+    color: var(--green);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 15px 0 35px;
+    line-height: 1.6;
+}
+
+/* CALCULATOR */
+
+.calculator {
+    max-width: 680px;
+    margin: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    flex: 1;
+    padding: 14px 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 13px;
+    transition: .2s;
+}
+
+.tab.active {
+    background: var(--green-dark);
+    color: #101310;
+    font-weight: bold;
+}
+
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inputs label,
+.distance-card label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.inputs input,
+.distance-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 6px;
+    outline: none;
+}
+
+.inputs input:focus,
+.distance-card input:focus {
+    border-color: var(--green);
+}
+
+/* RESULTS */
+
+.results {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.results h3 {
+    color: var(--green);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.result-box {
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.result-box span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.result-box strong {
+    font-size: 25px;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.result-box small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#message {
+    margin-top: 15px;
+    color: var(--green);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* TELEPORT COMMAND BUTTON */
+
+.command-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px;
+    background: #263b27;
+    border: 1px solid #83d65c;
+    color: #83d65c;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: .2s;
+}
+
+.command-btn:hover {
+    background: #83d65c;
+    color: #101310;
+    transform: translateY(-2px);
+}
+
+body.light .command-btn {
+    background: #e2ebdd;
+    color: #347e27;
+}
+
+.command-hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* INFO */
+
+.info {
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 680px;
+    background: var(--surface2);
+    border-left: 4px solid var(--accent);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* HISTORY */
+
+.history {
+    max-width: 680px;
+    margin: 40px auto 0;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-heading h3 {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.history ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.history li {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 5px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.history li button {
+    margin: 8px 0 0 8px;
+}
+
+/* PLANNER */
+
+.planner-card,
+.checklist,
+.distance-card {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.planner-card h3,
+.checklist h3 {
+    color: var(--green);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.portal-dimensions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.portal-dimensions div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.portal-dimensions span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.portal-dimensions strong {
+    font-size: 35px;
+    color: var(--green);
+}
+
+.portal-dimensions small {
+    color: var(--muted);
+}
+
+.portal-arrow {
+    font-size: 30px;
+    color: var(--green);
+}
+
+.planner-card > p {
+    margin-top: 30px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* CHECKLIST */
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 10px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.check-item input {
+    accent-color: var(--green-dark);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.check-item:has(input:checked) span {
+    text-decoration: line-through;
+    opacity: .6;
+}
+
+.progress-track {
+    height: 10px;
+    background: var(--bg);
+    border-radius: 20px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: var(--green-dark);
+    transition: width .3s;
+}
+
+#progressText {
+    text-align: center;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* DISTANCE CALCULATOR */
+
+.distance-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.distance-result {
+    margin-top: 20px;
+    text-align: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.distance-result span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.distance-result strong {
+    display: block;
+    font-size: 32px;
+    color: var(--green);
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.distance-result p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* TUTORIAL */
+
+.tutorial-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    padding: 25px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.step:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+}
+
+.step span {
+    font-size: 27px;
+    color: var(--green);
+    font-weight: bold;
+}
+
+.step h3 {
+    margin: 20px 0 12px;
+    font-size: 16px;
+}
+
+.step p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* FORMULA */
+
+.formula {
+    max-width: 680px;
+    margin: 55px auto;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.formula h3 {
+    color: var(--green);
+    margin-bottom: 25px;
+}
+
+.formula p {
+    margin: 16px;
+    color: var(--muted);
+}
+
+.formula strong {
+    font-size: 20px;
+    color: var(--green);
+}
+
+/* COMMON MISTAKES AND FAQ */
+
+.mistakes {
+    max-width: 800px;
+    margin: 50px auto 0;
+}
+
+.mistakes h3 {
+    color: var(--green);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 18px;
+    margin: 12px auto;
+    max-width: 800px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+details p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 15px;
+    text-align: center;
+    background: #080b08;
+}
+
+footer h3 {
+    color: #83d65c;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #aaa;
+    margin: 12px;
+}
+
+footer a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #83d65c;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.copyright {
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .tutorial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        position: relative;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        font-size: 9px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .calculator {
+        padding: 18px;
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tutorial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-card,
+    .checklist,
+    .distance-card {
+        padding: 20px;
+    }
+
+    .portal-dimensions {
+        gap: 18px;
+    }
+
+    .result-box strong {
+        font-size: 20px;
+    }
+
+}
